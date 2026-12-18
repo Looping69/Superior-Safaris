@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
+import { imageAssets } from '../imageAssets';
 
 export default function PopularDestination() {
   const images = [
-    "/images/1-scaled.jpg",
-    "/images/4-1024x683.jpg",
-    "/images/5-1024x683.jpg",
-    "/images/3-scaled.jpg",
+    imageAssets['1-scaled.jpg'],
+    imageAssets['4-1024x683.jpg'],
+    imageAssets['5-1024x683.jpg'],
+    imageAssets['3-scaled.jpg'],
   ];
 
   return (

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import LanguageSelector from './LanguageSelector';
+import { imageAssets } from '../imageAssets';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +38,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center">
           <div className="flex-shrink-0 flex items-center cursor-pointer">
             <img 
-              src="/images/cropped-cropped-logo-2.png" 
+              src={imageAssets['cropped-cropped-logo-2.png']}
               alt="Superior Safaris Logo" 
               className={`transition-all duration-300 ${isSolid ? 'h-16' : 'h-24'}`}
               referrerPolicy="no-referrer"

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { imageAssets } from '../imageAssets';
 
 const safari2026Details = [
   {
@@ -66,7 +67,7 @@ export const specials = [
     id: "safari2026",
     title: "2026 Safari Special",
     description: "See Africa in just 5 days with a Superior guide leading the way starting at Kruger Park Lodge with flights to Victoria Falls and O.R Tambo included.",
-    image: "/images/5-1024x683.jpg",
+    image: imageAssets['5-1024x683.jpg'],
     badge: "$5600.00 per person",
     buttonText: "More Info"
   },
@@ -74,7 +75,7 @@ export const specials = [
     id: "fatherson",
     title: "Father & Son Special",
     description: "Share the ultimate bonding experience. Second hunter pays only 50% of the daily rate. Create memories that will last a lifetime.",
-    image: "/images/1-scaled.jpg",
+    image: imageAssets['1-scaled.jpg'],
     badge: "50% OFF 2nd Hunter",
     buttonText: "More Info"
   },
@@ -82,7 +83,7 @@ export const specials = [
     id: "fridayspecial",
     title: "Superior Friday Special",
     description: "A 5-day plains game bow or rifle safari including impala and blue wildebeest, accommodation, all meals, soft drinks and a professional guide.",
-    image: "/images/superior-friday-special.jpg",
+    image: imageAssets['superior-friday-special.jpg'],
     badge: "5 Days | US$2,500",
     buttonText: "More Info"
   }

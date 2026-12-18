@@ -1,19 +1,20 @@
 import { motion } from 'motion/react';
+import { imageAssets } from '../imageAssets';
 
 export default function About() {
   const images = [
-    "/images/WhatsApp-Image-2024-03-03-at-10.18.23_5d33be47-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-461-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-456-150x150.jpg",
-    "/images/WhatsApp-Image-2024-03-03-at-10.18.23_2abaf8a3-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-454-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-444-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-422-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-418-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-405-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-387-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-334-150x150.jpg",
-    "/images/ECJ-PHOTOGRAPHY-91-150x150.jpg",
+    imageAssets['WhatsApp-Image-2024-03-03-at-10.18.23_5d33be47-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-461-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-456-150x150.jpg'],
+    imageAssets['WhatsApp-Image-2024-03-03-at-10.18.23_2abaf8a3-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-454-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-444-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-422-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-418-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-405-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-387-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-334-150x150.jpg'],
+    imageAssets['ECJ-PHOTOGRAPHY-91-150x150.jpg'],
   ];
 
   return (

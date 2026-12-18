@@ -2,20 +2,21 @@ import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ZoomIn, Loader2, Folder, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { imageAssets } from '../imageAssets';
 
 const fallbackGalleryImages = [
-  "/images/WhatsApp-Image-2024-03-03-at-10.18.23_5d33be47-150x150.jpg",
-  "/images/ECJ-PHOTOGRAPHY-461-150x150.jpg",
-  "/images/ECJ-PHOTOGRAPHY-456-150x150.jpg",
-  "/images/WhatsApp-Image-2024-03-03-at-10.18.23_2abaf8a3-150x150.jpg",
-  "/images/ECJ-PHOTOGRAPHY-454-150x150.jpg",
-  "/images/ECJ-PHOTOGRAPHY-444-150x150.jpg",
-  "/images/4-1024x683.jpg",
-  "/images/5-1024x683.jpg",
-  "/images/image-16.jpeg",
-  "/images/safarisfishing.jpg",
-  "/images/hunttailoredbanner.jpg",
-  "/images/superiorspecial-5_thumb.jpg"
+  imageAssets['WhatsApp-Image-2024-03-03-at-10.18.23_5d33be47-150x150.jpg'],
+  imageAssets['ECJ-PHOTOGRAPHY-461-150x150.jpg'],
+  imageAssets['ECJ-PHOTOGRAPHY-456-150x150.jpg'],
+  imageAssets['WhatsApp-Image-2024-03-03-at-10.18.23_2abaf8a3-150x150.jpg'],
+  imageAssets['ECJ-PHOTOGRAPHY-454-150x150.jpg'],
+  imageAssets['ECJ-PHOTOGRAPHY-444-150x150.jpg'],
+  imageAssets['4-1024x683.jpg'],
+  imageAssets['5-1024x683.jpg'],
+  imageAssets['image-16.jpeg'],
+  imageAssets['safarisfishing.jpg'],
+  imageAssets['hunttailoredbanner.jpg'],
+  imageAssets['superiorspecial-5_thumb.jpg']
 ];
 
 export default function Gallery() {

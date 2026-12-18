@@ -1,4 +1,5 @@
 import { Wrench, Clock, Mail, Phone } from 'lucide-react';
+import { imageAssets } from '../imageAssets';
 
 export default function MaintenancePage() {
   return (
@@ -6,7 +7,7 @@ export default function MaintenancePage() {
       {/* Logo */}
       <div className="mb-10">
         <img
-          src="/images/cropped-cropped-logo-2.png"
+          src={imageAssets['cropped-cropped-logo-2.png']}
           alt="Superior Safaris Logo"
           className="h-28 mx-auto"
           referrerPolicy="no-referrer"

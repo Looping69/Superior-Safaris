@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { imageAssets } from '../imageAssets';
 
 export default function Hero() {
   return (
@@ -10,7 +11,7 @@ export default function Hero() {
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
-          src="/images/1-scaled.jpg"
+          src={imageAssets['1-scaled.jpg']}
           alt="Safari adventure"
           className="w-full h-full object-cover"
           referrerPolicy="no-referrer"

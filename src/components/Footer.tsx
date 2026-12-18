@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Twitter } from 'lucide-react';
+import { imageAssets } from '../imageAssets';
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2 lg:col-span-1">
             <div className="flex items-center mb-6">
               <img 
-                src="/images/cropped-cropped-logo-2.png" 
+                src={imageAssets['cropped-cropped-logo-2.png']}
                 alt="Superior Safaris Logo" 
                 className="h-16"
                 referrerPolicy="no-referrer"
