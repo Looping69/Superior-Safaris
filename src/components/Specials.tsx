@@ -38,6 +38,29 @@ const fatherSonDetails = [
   }
 ];
 
+const fridaySpecialDetails = [
+  {
+    title: "Plains Game Safari",
+    description: "Enjoy a 5-day plains game bow or rifle safari."
+  },
+  {
+    title: "Included Animals",
+    description: "• Impala\n• Blue Wildebeest"
+  },
+  {
+    title: "Included in the Package",
+    description: "• Accommodation\n• All meals and soft drinks\n• Professional guide"
+  },
+  {
+    title: "Price",
+    description: "US$2,500 per hunter"
+  },
+  {
+    title: "Contact",
+    description: "Eli van der Walt: +27827400265\nJeffrey Austin: 8303138724"
+  }
+];
+
 export const specials = [
   {
     id: "safari2026",
@@ -54,6 +77,14 @@ export const specials = [
     image: "/images/1-scaled.jpg",
     badge: "50% OFF 2nd Hunter",
     buttonText: "More Info"
+  },
+  {
+    id: "fridayspecial",
+    title: "Superior Friday Special",
+    description: "A 5-day plains game bow or rifle safari including impala and blue wildebeest, accommodation, all meals, soft drinks and a professional guide.",
+    image: "/images/superior-friday-special.jpg",
+    badge: "5 Days | US$2,500",
+    buttonText: "More Info"
   }
 ];
 
@@ -63,6 +94,7 @@ export default function Specials() {
   const getDrawerDetails = () => {
     if (activeDrawer === 'safari2026') return safari2026Details;
     if (activeDrawer === 'fatherson') return fatherSonDetails;
+    if (activeDrawer === 'fridayspecial') return fridaySpecialDetails;
     return [];
   };
 
