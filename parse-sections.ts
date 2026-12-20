@@ -31,6 +31,6 @@ sections.forEach((sec, i) => {
   const images = sec.querySelectorAll('img');
   images.forEach(img => console.log(`Image: ${img.src}`));
   
-  const buttons = sec.querySelectorAll('a.elementor-button, a.elementor-button-link');
+  const buttons = sec.querySelectorAll<HTMLAnchorElement>('a.elementor-button, a.elementor-button-link');
   buttons.forEach(btn => console.log(`Button: ${btn.textContent.trim()} -> ${btn.href}`));
 });
