@@ -1,0 +1,17 @@
+{
+  "buildCommand": "vite build",
+  "rewrites": [
+    {
+      "source": "/gallery",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/package/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/special/:id",
+      "destination": "/index.html"
+    }
+  ]
+}

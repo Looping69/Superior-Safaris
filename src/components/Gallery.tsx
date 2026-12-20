@@ -22,48 +22,30 @@ const fallbackGalleryImages = [
 export default function Gallery() {
   const [items, setItems] = useState<{ id?: string; url: string; name?: string; isFolder?: boolean }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [errorStatus, setErrorStatus] = useState<string | null>(null);
   const [folderHistory, setFolderHistory] = useState<string[]>([]);
 
   useEffect(() => {
-    const fetchDriveImages = async (folderId?: string) => {
-      setIsLoading(true);
-      try {
-        const url = folderId ? `/api/gallery?folderId=${folderId}` : '/api/gallery';
-        const response = await fetch(url);
-        const data = await response.json();
-        
-        if (!response.ok) {
-          if (data.code === 'CONFIG_MISSING') {
-            setErrorStatus('CONFIG_MISSING');
-          } else {
-            console.error("Failed to fetch gallery images:", data.error);
-            // If the folder is entirely invalid, we might want to also show the missing config state
-            if (data.error && typeof data.error === 'string' && data.error.includes("File not found")) {
-               setErrorStatus('CONFIG_MISSING');
-            }
-          }
-          // Fallback data if keys aren't added
-          setItems(fallbackGalleryImages.map((u, i) => ({ id: String(i), url: u })));
-        } else {
-          setErrorStatus(null);
-          if (data.items && data.items.length > 0) {
-            setItems(data.items);
-          } else {
-            setErrorStatus('EMPTY_FOLDER');
-            setItems([]);
-          }
+    const controller = new AbortController();
+    const folderId = folderHistory.at(-1);
+    const url = folderId ? `/api/gallery?folderId=${encodeURIComponent(folderId)}` : '/api/gallery';
+    setIsLoading(true);
+    fetch(url, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error('Gallery unavailable');
+        return response.json();
+      })
+      .then(data => {
+        if (!controller.signal.aborted) setItems(data.items);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setItems(fallbackGalleryImages.map(url => ({ id: url, url })));
         }
-      } catch (error) {
-        console.error("Failed to fetch gallery items:", error);
-        setItems(fallbackGalleryImages.map((u, i) => ({ id: String(i), url: u })));
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    const currentFolder = folderHistory.length > 0 ? folderHistory[folderHistory.length - 1] : undefined;
-    fetchDriveImages(currentFolder);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
+    return () => controller.abort();
   }, [folderHistory]);
 
   const handleFolderClick = (folderId: string) => {
@@ -104,7 +86,7 @@ export default function Gallery() {
                 key={folder.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
+                transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.3) }}
                 onClick={() => handleFolderClick(folder.id!)}
                 className="flex items-center gap-2 bg-dark hover:bg-primary text-white border-2 border-transparent hover:border-primary px-6 py-3 font-bold uppercase tracking-widest text-sm transition-all shadow-md group"
               >
@@ -115,6 +97,9 @@ export default function Gallery() {
           </div>
         )}
 
+        {!isLoading && items.length === 0 && (
+          <p className="text-center text-gray-600">This album is empty.</p>
+        )}
         {isLoading ? (
           <div className="flex justify-center items-center h-64">
             <Loader2 className="w-12 h-12 text-primary animate-spin" />
@@ -122,12 +107,15 @@ export default function Gallery() {
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {items.filter(item => !item.isFolder).map((item, index) => (
-              <motion.div
+              <motion.a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
                 key={item.id || index}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.3) }}
                 className="aspect-square overflow-hidden bg-dark relative group cursor-pointer"
               >
                 <img 
@@ -140,7 +128,7 @@ export default function Gallery() {
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
                   <ZoomIn className="w-10 h-10 text-white opacity-0 group-hover:opacity-100 scale-50 group-hover:scale-100 transition-all duration-300" />
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
         )}

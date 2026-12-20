@@ -9,28 +9,28 @@ export const packages = [
   {
     id: "dangerous",
     title: "DANGEROUS GAME PACKAGES",
-    image: imageAssets['f95d1bf7-6408-4ed4-a471-9d8b4a843940-768x1024.jpg'],
+    image: imageAssets['IMG_5779-1024x682.jpg'],
     description: "Hunting Africa’s dangerous game might not be for everyone. Nerves of steel and experience as a hunter are very important. Also of great value is the skill of your professional hunter to put you in a position for a clean and effective shot, and to have your back when an animal decides to charge. This is where Superior African Hunting Safaris excel above the rest!",
     buttonText: "Get Info"
   },
   {
     id: "plains",
     title: "PLAINS GAME PACKAGES",
-    image: imageAssets['3-scaled.jpg'],
+    image: imageAssets['20220518_144853-1024x638.jpg'],
     description: "African Plains game hunting is arguably the largest marketing segment in the world. And for good reason! Affordable options, great diversity, different levels of difficulty, several species slams and the list goes on. Hunting plains game in Africa will never disappoint and is sure to satisfy all your hunting desires.",
     buttonText: "Get Info"
   },
   {
     id: "speciality",
     title: "SPECIALITY GAME PACKAGES",
-    image: imageAssets['superiorspecial-5_thumb.jpg'],
+    image: imageAssets['IMG_4460-1024x536.jpg'],
     description: "African Plains game hunting is arguably the largest marketing segment in the world. And for good reason! Affordable options, great diversity, different levels of difficulty, several species slams and the list goes on. Hunting plains game in Africa will never disappoint and is sure to satisfy all your hunting desires.",
     buttonText: "Get Info"
   },
   {
     id: "tailored",
     title: "TAILORED SAFARI",
-    image: imageAssets['hunttailoredbanner.jpg'],
+    image: imageAssets['5-1.jpg'],
     description: "Tailored Safaris with Superior African Hunting Safaris are all about you. You get to choose what you want to hunt, how you want to hunt it, your available budget, your preferences and pretty much anything else. We will then design your dream hunt and create a Safari Package unlike any other!",
     buttonText: "Get Info"
   },
@@ -44,21 +44,21 @@ export const packages = [
   {
     id: "caprivi",
     title: "CAPRIVI STRIP, NAMIBIA",
-    image: imageAssets['image-16.jpeg'],
+    image: imageAssets['IMG_5318-1024x683.jpg'],
     description: "The Caprivi Strip is a legendary hunting area now offered by Superior Safaris. If it is hunting in the true wilderness of Africa you desire, then this is the place you need to be!",
     buttonText: "More Info"
   },
   {
     id: "tiger",
     title: "TIGER FISHING",
-    image: imageAssets['safarisfishing.jpg'],
+    image: imageAssets['1-1.png'],
     description: "Exclusive 5 Day / 4 Night fishing expedition in Namibia. Experience the thrill of catching the legendary Tiger Fish.",
     buttonText: "Get Info"
   },
   {
     id: "girls",
     title: "ALL GIRLS PACKAGES",
-    image: imageAssets['4-1024x683.jpg'],
+    image: imageAssets['Screenshot-2024-04-29-232308.png'],
     description: "A new addition for the ladies! Unforgettable trips tailor-made for ladies, from Cape Town to Sun City and Mauritius.",
     buttonText: "Get Info"
   }
